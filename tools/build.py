@@ -110,7 +110,7 @@ def footer():
   <div class="footer-top">
     <details class="footer-dd"><summary>Flooring services <span class="dd-count">{len(SERVICE_LIST)}</span></summary><ul>{svc}</ul></details>
     <details class="footer-dd"><summary>Service areas <span class="dd-count">{len(CITY_LIST)}</span></summary><ul>{area}</ul></details>
-    <nav class="footer-quick" aria-label="Footer"><a href="/flooring-prices.html">Price guide</a><a href="/flooring-installation-cost-portland.html">Cost guide</a><a href="/#estimate">Free estimate</a><a href="/about.html">About</a><a href="/reviews.html">Reviews</a><a href="/gallery.html">Gallery</a></nav>
+    <nav class="footer-quick" aria-label="Footer"><a href="/flooring-prices.html">Price guide</a><a href="/flooring-installation-cost-portland.html">Cost guide</a><a href="/#estimate">Free estimate</a><a href="/about.html">About</a><a href="/reviews.html">Reviews</a><a href="/gallery.html">Gallery</a><a href="https://yourpermitguide.com" target="_blank" rel="noopener">Permit guide</a></nav>
   </div>
   <div class="footer-inner">
     <div class="footer-brand-block">
