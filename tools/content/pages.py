@@ -226,49 +226,93 @@ def build(c):
                     "Read real Google reviews of Banana Floors, a Portland-area flooring installer. Rated 5.0 from 8 reviews.",
                     body, [business_ld, bld(trail)], current="/reviews.html", extra_css=("/reviews-r35.css",)))
 
-    # ---------------------------------------------------------- gallery (indexable; style visualizations, not completed jobs)
+    # ---------------------------------------------------------- gallery (indexable; licensed photographs, not completed jobs)
     url = "/gallery.html"
     trail = [("Home", "/"), ("Gallery", url)]
     shots = [
-        ("hardwood", "Hardwood look", "/flooring/hardwood-flooring-portland.html",
-         "Style visualization of hardwood flooring in a living room. Not a photograph of a completed Banana Floors job."),
-        ("lvp", "LVP look", "/flooring/lvp-flooring-portland.html",
-         "Style visualization of luxury vinyl plank in a kitchen. Not a photograph of a completed Banana Floors job."),
-        ("laminate", "Laminate look", "/flooring/laminate-flooring-portland.html",
-         "Style visualization of laminate flooring in a home office. Not a photograph of a completed Banana Floors job."),
-        ("tile", "Tile look", "/flooring/tile-flooring-portland.html",
-         "Style visualization of tile flooring in a laundry room. Not a photograph of a completed Banana Floors job."),
-        ("carpet", "Carpet look", "/flooring/carpet-installation-portland.html",
-         "Style visualization of carpet in a living room. Not a photograph of a completed Banana Floors job."),
-        ("engineered", "Engineered wood look", "/flooring/engineered-wood-flooring-portland.html",
-         "Style visualization of engineered wood in a dining room. Not a photograph of a completed Banana Floors job."),
+        ("hardwood", "wood", "Hardwood", "Wide-Plank Oak Living Room", "Sunlit solid hardwood with a warm satin finish",
+         "/flooring/hardwood-flooring-portland.html", True,
+         "Photograph of a sunlit living room with wide-plank oak hardwood flooring. Not a photograph of a completed Banana Floors job."),
+        ("lvp", "plank", "LVP", "Waterproof Wood-Look Kitchen", "Durable luxury vinyl plank for busy family spaces",
+         "/flooring/lvp-flooring-portland.html", True,
+         "Photograph of a bright kitchen with wide wood-look plank flooring. Not a photograph of a completed Banana Floors job."),
+        ("laminate", "plank", "Laminate", "Textured Gray Plank Flooring", "Scratch-resistant interlocking laminate planks",
+         "/flooring/laminate-flooring-portland.html", False,
+         "Photograph of grey wood-look laminate planks being installed. Not a photograph of a completed Banana Floors job."),
+        ("tile", "soft", "Tile", "Matte Hex Porcelain Bath", "Large-format dark hexagon tile with tight grout lines",
+         "/flooring/tile-flooring-portland.html", False,
+         "Photograph of a bathroom with dark gray hexagonal porcelain tile flooring. Not a photograph of a completed Banana Floors job."),
+        ("carpet", "soft", "Carpet", "Plush Neutral Living Room", "Soft, warm residential carpet installation",
+         "/flooring/carpet-installation-portland.html", False,
+         "Photograph of a cozy living room with plush warm-beige carpet and yellow accent pillows. Not a photograph of a completed Banana Floors job."),
+        ("engineered", "wood", "Engineered", "Chevron Oak Parquet", "Precision-laid engineered wood with crisp trim",
+         "/flooring/engineered-wood-flooring-portland.html", False,
+         "Photograph of a herringbone engineered wood floor with white baseboards. Not a photograph of a completed Banana Floors job."),
+        ("stairs", "wood", "Stairs", "Custom Oak Treads & Balustrade", "Matched stair treads, risers, and solid handrail",
+         "/flooring/stair-flooring-installation-portland.html", False,
+         "Photograph of an oak hardwood staircase and landing. Not a photograph of a completed Banana Floors job."),
+        ("commercial", "prep", "Commercial", "High-Traffic Office Hardwood", "Commercial-grade wood flooring built for daily wear",
+         "/flooring/commercial-flooring-installation-portland.html", False,
+         "Photograph of an open-plan commercial office with warm wood flooring. Not a photograph of a completed Banana Floors job."),
+        ("subfloor", "prep", "Installation", "Herringbone Pattern Installation", "Subfloor prep and precision parquet alignment",
+         "/flooring/subfloor-prep-floor-leveling-portland.html", True,
+         "Photograph of oak herringbone parquet going down over adhesive on a prepared subfloor. Not a photograph of a completed Banana Floors job."),
+        ("refinishing", "wood", "Refinishing", "Satin Oak Floor Restoration", "Sanded and refinished to a smooth natural sheen",
+         "/flooring/hardwood-floor-refinishing-portland.html", True,
+         "Photograph of freshly finished satin hardwood planks catching natural window light. Not a photograph of a completed Banana Floors job."),
     ]
-    figs, images_ld = "", []
-    for key, cap, href, desc in shots:
-        figs += (f'<figure>{c["img_tag"](key, eager=False, sizes="(max-width: 520px) calc(100vw - 36px), (max-width: 800px) 50vw, 360px")}'
-                 f'<figcaption><a href="{href}">{html.escape(cap)}</a> · style visualization</figcaption></figure>')
-        base = c["IMAGES"][key][0]
-        images_ld.append({"@type": "ImageObject", "contentUrl": SITE + f"/images/{base}-r19.webp",
-                          "caption": cap, "description": desc})
+    cards, images_ld = "", []
+    zoom = ('<span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
+            '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>')
+    for key, group, tag, title, subtitle, href, featured, desc in shots:
+        base, alt, ver = c["IMAGES"][key]
+        featured_cls = " is-featured" if featured else ""
+        cards += (
+            f'<button type="button" class="gallery-card{featured_cls}" data-group="{group}" data-title="{html.escape(title)}" '
+            f'data-subtitle="{html.escape(subtitle)}" data-full="/images/{base}-{ver}-large.webp" data-href="{href}" '
+            f'aria-label="Open {html.escape(title)}">'
+            f'<img src="/images/{base}-{ver}.webp" alt="{html.escape(alt)}" width="1536" height="1024" loading="lazy" decoding="async" '
+            f'srcset="/images/{base}-{ver}-small.webp 768w, /images/{base}-{ver}.webp 1536w" '
+            f'sizes="(max-width: 639px) calc(100vw - 36px), (max-width: 959px) 50vw, 540px">'
+            f'<span class="gallery-badge">{html.escape(tag)}</span>{zoom}'
+            f'<span class="gallery-scrim"><strong>{html.escape(title)}</strong><span>{html.escape(subtitle)}</span></span>'
+            f'</button>'
+        )
+        images_ld.append({"@type": "ImageObject", "contentUrl": SITE + f"/images/{base}-{ver}.webp",
+                          "caption": title, "description": desc})
     gallery_ld = {"@context": "https://schema.org", "@type": "ImageGallery", "@id": SITE + url + "#gallery",
                   "name": "Flooring style gallery",
-                  "description": "Style visualizations of hardwood, LVP, laminate, tile, carpet and engineered wood. These are not photographs of completed Banana Floors jobs.",
+                  "description": "Photographs of hardwood, LVP, laminate, tile, carpet, engineered wood, stairs, commercial floors, herringbone installation and refinished hardwood. These are not photographs of completed Banana Floors jobs.",
                   "url": SITE + url, "about": {"@id": SITE + "/#business"}, "image": images_ld}
-    body = bc(trail) + f'''<section class="hero" style="grid-template-columns:1fr"><div><div class="eyebrow">Style gallery</div>
+    body = bc(trail) + f'''<section class="hero" style="grid-template-columns:1fr"><div><div class="eyebrow">Portfolio</div>
 <h1>Flooring style gallery</h1>
-<p class="lead">These images are style visualizations for comparing flooring looks. They are not photographs of finished Banana Floors jobs. Product colors and finishes vary.</p></div></section>
-<section><h2>Flooring styles</h2><div class="gallery-grid">{figs}</div></section>
-<section class="prose"><h2>Style visualizations, not job photos</h2>
-<p>Every image on this page is a style visualization. It is a typical room put together so you can compare color, grain, plank width and how a floor sits in a space. These are not photographs of finished Banana Floors jobs. Colors and finishes vary by brand, dye lot and the light in the room. Use the pictures to narrow a direction, then open the installation page for how that floor is actually put in.</p>
+<p class="lead">Compare hardwood, LVP, laminate, tile, carpet, stairs, commercial floors and refinishing. These photographs are for illustration. They are not finished Banana Floors jobs. Product colors and finishes vary.</p></div></section>
+<section class="gallery-portfolio"><div class="gallery-toolbar"><div><h2>Browse the collection</h2><p>Filter by material, then open any photo.</p></div>
+<div class="gallery-filters" role="group" aria-label="Filter gallery">
+<button type="button" class="gallery-filter" data-filter="all" aria-pressed="true">All (10)</button>
+<button type="button" class="gallery-filter" data-filter="wood" aria-pressed="false">Wood &amp; Stairs</button>
+<button type="button" class="gallery-filter" data-filter="plank" aria-pressed="false">LVP &amp; Laminate</button>
+<button type="button" class="gallery-filter" data-filter="soft" aria-pressed="false">Tile &amp; Carpet</button>
+<button type="button" class="gallery-filter" data-filter="prep" aria-pressed="false">Commercial &amp; Prep</button>
+</div></div>
+<div class="gallery-grid portfolio-grid" id="galleryGrid">{cards}</div></section>
+<dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Gallery photo viewer">
+<div class="gallery-lightbox-bar"><p id="galleryLightboxCount">1 / 10</p><button type="button" class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close photo viewer">Close</button></div>
+<div class="gallery-lightbox-stage"><button type="button" class="gallery-lightbox-nav prev" id="galleryLightboxPrev" aria-label="Previous photo">‹</button><img id="galleryLightboxImg" alt=""><button type="button" class="gallery-lightbox-nav next" id="galleryLightboxNext" aria-label="Next photo">›</button></div>
+<div class="gallery-lightbox-meta"><strong id="galleryLightboxTitle"></strong><span id="galleryLightboxSub"></span></div>
+</dialog>
+<section class="prose"><h2>Photographs for comparison, not job photos</h2>
+<p>Every image on this page is a licensed photograph used so you can compare color, grain, plank width and how a floor sits in a space. These are not photographs of finished Banana Floors jobs. Colors and finishes vary by brand, dye lot and the light in the room. Use the pictures to narrow a direction, then open the installation page for how that floor is actually put in.</p>
 <h3>Match a look to a floor we install</h3>
-<p>{L("/flooring/hardwood-flooring-portland.html", "Solid hardwood")} is the living-room look: wide planks, visible grain and a finish meant to stay. In older Portland bungalows an original fir or oak floor is sometimes worth {L("/flooring/hardwood-floor-refinishing-portland.html", "refinishing")} instead of covering. {L("/flooring/engineered-wood-flooring-portland.html", "Engineered wood")}, shown in the dining scene, has a real wood surface on a layered core, so it stays more stable when indoor humidity swings between a wet winter and a dry heated summer.</p>
-<p>{L("/flooring/lvp-flooring-portland.html", "Luxury vinyl plank")} is the kitchen visualization, a wood look that handles spills and a basement slab. We install click-lock and glue-down LVP and talk through wear layer and thickness before you buy. {L("/flooring/laminate-flooring-portland.html", "Laminate")}, in the office scene, is the crisp printed-wood surface at a lower material cost, floated over a flat subfloor. {L("/flooring/tile-flooring-portland.html", "Tile")} is the laundry-room look and the usual choice for baths, mudrooms and other wet rooms. {L("/flooring/carpet-installation-portland.html", "Carpet")} is the soft living-room look still used in bedrooms and on stairs, with pad and transitions planned where it meets a hard floor.</p>
+<p>{L("/flooring/hardwood-flooring-portland.html", "Solid hardwood")} is the living-room look: wide planks, visible grain and a finish meant to stay. In older Portland bungalows an original fir or oak floor is sometimes worth {L("/flooring/hardwood-floor-refinishing-portland.html", "refinishing")} instead of covering. {L("/flooring/engineered-wood-flooring-portland.html", "Engineered wood")}, shown in the herringbone room, has a real wood surface on a layered core, so it stays more stable when indoor humidity swings between a wet winter and a dry heated summer.</p>
+<p>{L("/flooring/lvp-flooring-portland.html", "Luxury vinyl plank")} is the kitchen photograph, a wood look that handles spills and a basement slab. We install click-lock and glue-down LVP and talk through wear layer and thickness before you buy. {L("/flooring/laminate-flooring-portland.html", "Laminate")}, shown as interlocking planks going down, is the crisp printed-wood surface at a lower material cost, floated over a flat subfloor. {L("/flooring/tile-flooring-portland.html", "Tile")} is the bathroom look and the usual choice for baths, mudrooms and other wet rooms. {L("/flooring/carpet-installation-portland.html", "Carpet")} is the soft living-room look still used in bedrooms and on stairs, with pad and transitions planned where it meets a hard floor.</p>
+<p>{L("/flooring/stair-flooring-installation-portland.html", "Stair flooring")} is the oak staircase and landing. {L("/flooring/commercial-flooring-installation-portland.html", "Commercial flooring")} is the open office with warm wood underfoot. {L("/flooring/subfloor-prep-floor-leveling-portland.html", "Subfloor prep")} shows herringbone parquet going down over adhesive on a prepared slab, because the floor underneath decides how long the new surface lasts. {L("/flooring/hardwood-floor-refinishing-portland.html", "Hardwood refinishing")} is the close-up of freshly finished satin planks in window light.</p>
 <p>When a style is close, check material ranges in the {L("/flooring-prices.html", "Price Guide")} and what else goes into a quote in the {L("/flooring-installation-cost-portland.html", "installation cost guide")}. We install these floors in Portland and the nearby cities on this site: Gresham, Happy Valley, Clackamas, Oregon City, Beaverton, Tigard, Lake Oswego and Vancouver, WA.</p></section>
 <section><div class="eyebrow">Explore</div><h2>Learn about each floor</h2>{c["service_links"]()}</section>
 {c["cta_box"]()}'''
     out.append(page(url, "Flooring Style Gallery | Banana Floors",
-                    "Style visualizations of hardwood, LVP, laminate, tile, carpet and engineered wood. Not job photos. Compare a look, then open the installation page.",
-                    body, [gallery_ld, bld(trail)], current="/gallery.html"))
+                    "Photographs of hardwood, LVP, laminate, tile, carpet, engineered wood, stairs, commercial floors and refinishing. Not job photos.",
+                    body, [gallery_ld, bld(trail)], current="/gallery.html", extra_js=("/gallery-r32.js",)))
 
     # ---------------------------------------------------------- thank-you (form _next target)
     body = f'''<section class="hero" style="grid-template-columns:1fr"><div><div class="eyebrow">Thank you for reaching out</div>

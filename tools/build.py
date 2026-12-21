@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Banana Floors static page builder (r31).
+"""Banana Floors static page builder (r32).
 
 Generates the service, service-area, guide and info pages from the content
 modules in tools/content/. The homepage (index.html) and price guide
@@ -45,20 +45,24 @@ def full_range(key):
     return t["Entry"][0], t["Premium"][1]
 
 IMAGES = {
-    "hardwood": ("hardwood-living-room", "Hardwood flooring in a living room"),
-    "lvp": ("kitchen-approved", "Luxury vinyl plank flooring in a kitchen"),
-    "laminate": ("laminate-office", "Laminate flooring in a home office"),
-    "tile": ("laundry-approved", "Tile flooring in a laundry room"),
-    "carpet": ("carpet-living-room", "Carpet in a living room"),
-    "engineered": ("engineered-wood-dining", "Engineered wood flooring in a dining room"),
+    "hardwood": ("hardwood-living-room", "Sunlit living room with wide-plank oak hardwood flooring", "r32"),
+    "lvp": ("lvp-kitchen", "Bright kitchen with wide wood-look plank flooring", "r32"),
+    "laminate": ("laminate-planks", "Grey wood-look laminate planks being installed", "r32"),
+    "tile": ("tile-bathroom", "Bathroom with dark gray hexagonal porcelain tile flooring", "r32"),
+    "carpet": ("carpet-living-room", "Cozy living room with plush warm-beige carpet and yellow accent pillows", "r32"),
+    "engineered": ("engineered-herringbone", "Herringbone engineered wood floor with white baseboards", "r32"),
+    "stairs": ("stairs-oak", "Oak hardwood staircase and landing", "r32"),
+    "commercial": ("commercial-office", "Open-plan commercial office with wood flooring", "r32"),
+    "subfloor": ("subfloor-herringbone", "Oak herringbone parquet going down over adhesive on a prepared subfloor", "r32"),
+    "refinishing": ("hardwood-refinishing", "Freshly finished satin hardwood planks in natural window light", "r32"),
 }
 
 def img_tag(key, alt=None, eager=True, sizes="(max-width: 800px) calc(100vw - 44px), 520px"):
-    base, default_alt = IMAGES[key]
+    base, default_alt, ver = IMAGES[key]
     alt = alt or default_alt
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img src="/images/{base}-r19.webp" alt="{html.escape(alt)}" width="1536" height="1024" {load} decoding="async" '
-            f'srcset="/images/{base}-r19-small.webp 768w, /images/{base}-r19.webp 1536w" sizes="{sizes}">')
+    return (f'<img src="/images/{base}-{ver}.webp" alt="{html.escape(alt)}" width="1536" height="1024" {load} decoding="async" '
+            f'srcset="/images/{base}-{ver}-small.webp 768w, /images/{base}-{ver}.webp 1536w" sizes="{sizes}">')
 
 # ---------------------------------------------------------------- registry
 SERVICE_LIST = services.SERVICES
@@ -202,7 +206,7 @@ def git_lastmod(rel):
 
 PAGE_LASTMOD = {}
 
-def page(path, title, desc, body, schema=(), robots="index,follow,max-image-preview:large", current=None, og_type="website", extra_css=()):
+def page(path, title, desc, body, schema=(), robots="index,follow,max-image-preview:large", current=None, og_type="website", extra_css=(), extra_js=()):
     assert len(title) <= 62, (path, len(title), title)
     assert len(desc) <= 160, (path, len(desc), desc)
     canon = SITE + ("/" if path == "/index.html" else path)
@@ -226,7 +230,7 @@ def page(path, title, desc, body, schema=(), robots="index,follow,max-image-prev
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SHARE}">
 <script src="/theme-r30.js"></script>
 <link rel="stylesheet" href="/theme-r35.css">
-<link rel="stylesheet" href="/page-r34.css">
+<link rel="stylesheet" href="/page-r38.css">
 {"".join(f'<link rel="stylesheet" href="{href}">\n' for href in extra_css)}{"".join(ld(s) for s in schema)}
 </head>
 <body>
@@ -235,7 +239,7 @@ def page(path, title, desc, body, schema=(), robots="index,follow,max-image-prev
 {body}
 </main>
 {footer()}
-</body>
+{"".join(f'<script src="{href}"></script>\n' for href in extra_js)}</body>
 </html>
 '''
     rel = path.lstrip("/")
@@ -300,7 +304,7 @@ def build_service(s):
 <section class="hero"><div><div class="eyebrow">{s["eyebrow"]}</div><h1>{s["h1"]}</h1><p class="lead">{s["intro"]}</p>
 <div class="trust-row"><span>{ICONS["shield"]}Oregon CCB {CCB}</span><span>{ICONS["tag"]}Free preliminary estimates</span>{price}<a class="trust-gbp" href="{GBP}" target="_blank" rel="noopener">{ICONS["star"]}Google profile</a></div>
 <div class="actions"><a class="btn" href="/#estimate">Get a free estimate</a><a class="btn secondary" href="/flooring-prices.html">See the material price guide</a></div></div>
-<figure>{img_tag(s["image"], s.get("img_alt"))}<figcaption>Room visualization. Product colors and finishes vary.</figcaption></figure></section>'''
+<figure>{img_tag(s["image"], s.get("img_alt"))}<figcaption>Photograph for illustration. Product colors and finishes vary.</figcaption></figure></section>'''
     points = "".join(f'<div class="point">{a}<span>{b}</span></div>' for a, b in s["points"])
     body = hero + f'<section><div class="eyebrow">At a glance</div><h2>{s["glance_h2"]}</h2><div class="grid">{points}</div></section>'
     if s.get("confirm"):
@@ -332,7 +336,7 @@ def build_city(c):
 <section class="hero"><div><div class="eyebrow">{c["name"]}, {c["state"]} · Flooring installation</div><h1>{c["h1"]}</h1><p class="lead">{c["intro"]}</p>
 <div class="trust-row"><span>{ICONS["shield"]}Oregon CCB {CCB}</span><span>{ICONS["tag"]}Free preliminary estimates</span><span>{ICONS["layers"]}LVP · Wood · Laminate · Tile · Carpet</span><a class="trust-gbp" href="{GBP}" target="_blank" rel="noopener">{ICONS["star"]}Google profile</a></div>
 <div class="actions"><a class="btn" href="/#estimate">Get a free {c["name"]} estimate</a><a class="btn secondary" href="tel:{TEL}">Call or text {PHONE}</a></div></div>
-<figure>{img_tag(c["image"], c.get("img_alt"))}<figcaption>Room visualization, not a completed {c["name"]} project.</figcaption></figure></section>'''
+<figure>{img_tag(c["image"], c.get("img_alt"))}<figcaption>Photograph for illustration, not a completed {c["name"]} project.</figcaption></figure></section>'''
     body = hero
     art, heads = "", []
     for h2, content in c["sections"]:
