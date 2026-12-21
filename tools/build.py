@@ -206,7 +206,7 @@ def git_lastmod(rel):
 
 PAGE_LASTMOD = {}
 
-def page(path, title, desc, body, schema=(), robots="index,follow,max-image-preview:large", current=None, og_type="website", extra_css=()):
+def page(path, title, desc, body, schema=(), robots="index,follow,max-image-preview:large", current=None, og_type="website", extra_css=(), extra_js=()):
     assert len(title) <= 62, (path, len(title), title)
     assert len(desc) <= 160, (path, len(desc), desc)
     canon = SITE + ("/" if path == "/index.html" else path)
@@ -230,7 +230,7 @@ def page(path, title, desc, body, schema=(), robots="index,follow,max-image-prev
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SHARE}">
 <script src="/theme-r30.js"></script>
 <link rel="stylesheet" href="/theme-r35.css">
-<link rel="stylesheet" href="/page-r36.css">
+<link rel="stylesheet" href="/page-r38.css">
 {"".join(f'<link rel="stylesheet" href="{href}">\n' for href in extra_css)}{"".join(ld(s) for s in schema)}
 </head>
 <body>
@@ -239,7 +239,7 @@ def page(path, title, desc, body, schema=(), robots="index,follow,max-image-prev
 {body}
 </main>
 {footer()}
-</body>
+{"".join(f'<script src="{href}"></script>\n' for href in extra_js)}</body>
 </html>
 '''
     rel = path.lstrip("/")

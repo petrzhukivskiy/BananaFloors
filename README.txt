@@ -7,7 +7,8 @@ LAYOUT
   about.html, reviews.html, gallery.html, flooring-installation-cost-portland.html,
   thank-you.html, 404.html, sitemap.xml  (GENERATED)
   theme-r35.css ....................... shared header/footer/theme styles
-  page-r36.css ........................ styles for generated pages
+  page-r38.css ........................ styles for generated pages
+  gallery-r32.js ...................... gallery filters and lightbox
   reviews-r35.css ..................... Google review cards on reviews.html
   theme-r30.js ........................ light/dark toggle
   material-pricing-r20.js ............. price-guide data (also feeds the cost guide)
