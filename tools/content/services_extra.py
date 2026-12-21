@@ -9,8 +9,8 @@ LAMINATE = L("/flooring/laminate-flooring-portland.html", "laminate")
 
 EXTRA = [
 # ------------------------------------------------------------------ Refinishing
-dict(slug="hardwood-floor-refinishing-portland", nav="Hardwood refinishing", image="hardwood",
- img_alt="Refinished-look hardwood floor in a living room",
+dict(slug="hardwood-floor-refinishing-portland", nav="Hardwood refinishing", image="refinishing",
+ img_alt="Freshly finished satin hardwood planks catching natural window light",
  title="Hardwood Floor Refinishing Portland, OR | Banana Floors",
  desc="Hardwood floor refinishing in Portland: sanding, stain and new finish, or a screen and recoat for worn finishes. Oak, fir and engineered floors. Free estimate.",
  eyebrow="Portland Metro · Hardwood refinishing",
@@ -52,8 +52,8 @@ dict(slug="hardwood-floor-refinishing-portland", nav="Hardwood refinishing", ima
   ("Can fir floors be refinished?", "Yes. Fir is softer than oak, so it is sanded with care, and many owners prefer a clear finish that shows its natural color."),
  ]),
 # ------------------------------------------------------------------ Stairs
-dict(slug="stair-flooring-installation-portland", nav="Stair flooring", image="hardwood",
- img_alt="Hardwood-look flooring in a living room", show_prices=True, price_keys=["LVP / Vinyl", "Solid Hardwood", "Carpet"],
+dict(slug="stair-flooring-installation-portland", nav="Stair flooring", image="stairs",
+ img_alt="Residential oak hardwood staircase and landing", show_prices=True, price_keys=["LVP / Vinyl", "Solid Hardwood", "Carpet"],
  price_h2="Material ranges for common stair materials",
  title="Stair Flooring Installation Portland, OR | Banana Floors",
  desc="Plan new stair flooring in Portland: carpet, LVP stair nosing or hardwood treads to match your floors. Learn what affects stair quotes. Free estimate.",
@@ -90,8 +90,8 @@ dict(slug="stair-flooring-installation-portland", nav="Stair flooring", image="h
   ("Can stair carpet be replaced with hardwood?", "In many homes, yes. The condition of the treads underneath, the stair construction and the railing details decide how it is done. Photos help us review the options."),
  ]),
 # ------------------------------------------------------------------ Subfloor
-dict(slug="subfloor-prep-floor-leveling-portland", nav="Subfloor prep & leveling", image="laminate",
- img_alt="Flooring installed in a home office",
+dict(slug="subfloor-prep-floor-leveling-portland", nav="Subfloor prep & leveling", image="subfloor",
+ img_alt="Oak herringbone parquet going down over adhesive on a prepared concrete subfloor",
  title="Subfloor Prep & Floor Leveling Portland | Banana Floors",
  desc="Flatness, moisture and squeaks decide how long a new floor lasts. How we review and prepare subfloors before Portland flooring installs.",
  eyebrow="Portland Metro · Floor preparation",
@@ -161,7 +161,7 @@ dict(slug="flooring-removal-portland", nav="Flooring removal", image="carpet",
  ]),
 # ------------------------------------------------------------------ Trim
 dict(slug="baseboard-trim-installation-portland", nav="Baseboards & transitions", image="engineered",
- img_alt="Engineered wood flooring in a dining room",
+ img_alt="Herringbone engineered wood floor meeting crisp white baseboards",
  title="Baseboards, Trim & Transitions Portland | Banana Floors",
  desc="Baseboards, shoe molding, transitions and stair nosing finish a new floor. How we plan trim and doorways on Portland flooring projects.",
  eyebrow="Portland Metro · Finishing details",
@@ -194,7 +194,7 @@ dict(slug="baseboard-trim-installation-portland", nav="Baseboards & transitions"
  ]),
 # ------------------------------------------------------------------ Waterproof
 dict(slug="waterproof-flooring-portland", nav="Waterproof flooring", image="tile",
- img_alt="Tile flooring in a laundry room", show_prices=True, price_keys=["LVP / Vinyl", "Tile", "Laminate"],
+ img_alt="Bathroom with dark gray hexagonal porcelain tile flooring", show_prices=True, price_keys=["LVP / Vinyl", "Tile", "Laminate"],
  price_h2="Material ranges for water-tolerant floors",
  title="Waterproof Flooring Installation Portland | Banana Floors",
  desc="Waterproof and water-resistant flooring for Portland kitchens, baths, basements and entries. Compare LVP, tile and laminate. Free estimate.",
@@ -228,8 +228,8 @@ dict(slug="waterproof-flooring-portland", nav="Waterproof flooring", image="tile
   ("What flooring is best for a Portland basement?", "Rigid-core LVP and tile are common choices over concrete. Check slab moisture first and follow the product's vapor barrier requirements."),
  ]),
 # ------------------------------------------------------------------ Commercial
-dict(slug="commercial-flooring-installation-portland", nav="Commercial flooring", image="laminate",
- img_alt="Flooring in a bright office",
+dict(slug="commercial-flooring-installation-portland", nav="Commercial flooring", image="commercial",
+ img_alt="Modern open-plan commercial office with warm wood flooring",
  title="Commercial Flooring Installation Portland | Banana Floors",
  desc="Flooring installation for Portland-area offices, shops and small commercial spaces: LVP, laminate, tile and carpet. Request a preliminary quote.",
  eyebrow="Portland Metro · Commercial",
@@ -260,7 +260,7 @@ dict(slug="commercial-flooring-installation-portland", nav="Commercial flooring"
  ]),
 # ------------------------------------------------------------------ Rentals
 dict(slug="rental-turnover-flooring-portland", nav="Rental & turnover flooring", image="lvp",
- img_alt="Luxury vinyl plank flooring in a kitchen",
+ img_alt="Bright kitchen with wide wood-look plank flooring",
  title="Rental Property Flooring Portland, OR | Banana Floors",
  desc="Durable flooring for Portland-area rentals and unit turnovers. LVP, laminate and carpet choices that are easy to maintain and repair. Free estimate.",
  eyebrow="Portland Metro · Rentals and property owners",

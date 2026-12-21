@@ -1,4 +1,4 @@
-BANANA FLOORS WEBSITE: r31 (seo-overhaul)
+BANANA FLOORS WEBSITE: r32 (photo-update)
 
 LAYOUT
   index.html, flooring-prices.html ... hand-edited pages (homepage, price guide)
@@ -7,11 +7,11 @@ LAYOUT
   about.html, reviews.html, gallery.html, flooring-installation-cost-portland.html,
   thank-you.html, 404.html, sitemap.xml  (GENERATED)
   theme-r35.css ....................... shared header/footer/theme styles
-  page-r34.css ........................ styles for generated pages
+  page-r35.css ........................ styles for generated pages
   reviews-r35.css ..................... Google review cards on reviews.html
   theme-r30.js ........................ light/dark toggle
   material-pricing-r20.js ............. price-guide data (also feeds the cost guide)
-  images/ ............................. live images (versioned names, e.g. -r31)
+  images/ ............................. live images (versioned names, e.g. -r32)
   _image-originals/, _design-reference/ source masters, NOT public (blocked in nginx)
   server/ ............................. optional AI assistant (Node), env.example lives here
   deploy/ ............................. nginx + systemd config
