@@ -49,7 +49,7 @@ IMAGES = {
     "lvp": ("lvp-kitchen", "Bright kitchen with wide wood-look plank flooring", "r32"),
     "laminate": ("laminate-planks", "Grey wood-look laminate planks being installed", "r32"),
     "tile": ("tile-bathroom", "Bathroom with dark gray hexagonal porcelain tile flooring", "r32"),
-    "carpet": ("carpet-living-room", "Carpet in a living room", "r19"),
+    "carpet": ("carpet-living-room", "Cozy living room with plush warm-beige carpet and yellow accent pillows", "r32"),
     "engineered": ("engineered-herringbone", "Herringbone engineered wood floor with white baseboards", "r32"),
     "stairs": ("stairs-oak", "Oak hardwood staircase and landing", "r32"),
     "commercial": ("commercial-office", "Open-plan commercial office with wood flooring", "r32"),
@@ -230,7 +230,7 @@ def page(path, title, desc, body, schema=(), robots="index,follow,max-image-prev
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SHARE}">
 <script src="/theme-r30.js"></script>
 <link rel="stylesheet" href="/theme-r35.css">
-<link rel="stylesheet" href="/page-r35.css">
+<link rel="stylesheet" href="/page-r36.css">
 {"".join(f'<link rel="stylesheet" href="{href}">\n' for href in extra_css)}{"".join(ld(s) for s in schema)}
 </head>
 <body>

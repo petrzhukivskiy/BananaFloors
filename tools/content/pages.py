@@ -239,7 +239,7 @@ def build(c):
         ("tile", "Tile look", "/flooring/tile-flooring-portland.html",
          "Photograph of a bathroom with dark gray hexagonal porcelain tile flooring. Not a photograph of a completed Banana Floors job."),
         ("carpet", "Carpet look", "/flooring/carpet-installation-portland.html",
-         "Photograph of carpet in a living room. Not a photograph of a completed Banana Floors job."),
+         "Photograph of a cozy living room with plush warm-beige carpet and yellow accent pillows. Not a photograph of a completed Banana Floors job."),
         ("engineered", "Engineered wood look", "/flooring/engineered-wood-flooring-portland.html",
          "Photograph of a herringbone engineered wood floor with white baseboards. Not a photograph of a completed Banana Floors job."),
         ("stairs", "Stair flooring", "/flooring/stair-flooring-installation-portland.html",
@@ -248,17 +248,19 @@ def build(c):
          "Photograph of an open-plan commercial office with warm wood flooring. Not a photograph of a completed Banana Floors job."),
         ("subfloor", "Herringbone installation", "/flooring/subfloor-prep-floor-leveling-portland.html",
          "Photograph of oak herringbone parquet going down over adhesive on a prepared subfloor. Not a photograph of a completed Banana Floors job."),
+        ("refinishing", "Hardwood refinishing", "/flooring/hardwood-floor-refinishing-portland.html",
+         "Photograph of freshly finished satin hardwood planks catching natural window light. Not a photograph of a completed Banana Floors job."),
     ]
     figs, images_ld = "", []
     for key, cap, href, desc in shots:
-        figs += (f'<figure>{c["img_tag"](key, eager=False, sizes="(max-width: 520px) calc(100vw - 36px), (max-width: 800px) 50vw, 360px")}'
+        figs += (f'<figure>{c["img_tag"](key, eager=False, sizes="(max-width: 520px) calc(100vw - 36px), (max-width: 800px) 50vw, 520px")}'
                  f'<figcaption><a href="{href}">{html.escape(cap)}</a> · photograph</figcaption></figure>')
         base, _alt, ver = c["IMAGES"][key]
         images_ld.append({"@type": "ImageObject", "contentUrl": SITE + f"/images/{base}-{ver}.webp",
                           "caption": cap, "description": desc})
     gallery_ld = {"@context": "https://schema.org", "@type": "ImageGallery", "@id": SITE + url + "#gallery",
                   "name": "Flooring style gallery",
-                  "description": "Photographs of hardwood, LVP, laminate, tile, carpet, engineered wood, stairs, commercial floors and herringbone installation. These are not photographs of completed Banana Floors jobs.",
+                  "description": "Photographs of hardwood, LVP, laminate, tile, carpet, engineered wood, stairs, commercial floors, herringbone installation and refinished hardwood. These are not photographs of completed Banana Floors jobs.",
                   "url": SITE + url, "about": {"@id": SITE + "/#business"}, "image": images_ld}
     body = bc(trail) + f'''<section class="hero" style="grid-template-columns:1fr"><div><div class="eyebrow">Style gallery</div>
 <h1>Flooring style gallery</h1>
@@ -269,12 +271,12 @@ def build(c):
 <h3>Match a look to a floor we install</h3>
 <p>{L("/flooring/hardwood-flooring-portland.html", "Solid hardwood")} is the living-room look: wide planks, visible grain and a finish meant to stay. In older Portland bungalows an original fir or oak floor is sometimes worth {L("/flooring/hardwood-floor-refinishing-portland.html", "refinishing")} instead of covering. {L("/flooring/engineered-wood-flooring-portland.html", "Engineered wood")}, shown in the herringbone room, has a real wood surface on a layered core, so it stays more stable when indoor humidity swings between a wet winter and a dry heated summer.</p>
 <p>{L("/flooring/lvp-flooring-portland.html", "Luxury vinyl plank")} is the kitchen photograph, a wood look that handles spills and a basement slab. We install click-lock and glue-down LVP and talk through wear layer and thickness before you buy. {L("/flooring/laminate-flooring-portland.html", "Laminate")}, shown as interlocking planks going down, is the crisp printed-wood surface at a lower material cost, floated over a flat subfloor. {L("/flooring/tile-flooring-portland.html", "Tile")} is the bathroom look and the usual choice for baths, mudrooms and other wet rooms. {L("/flooring/carpet-installation-portland.html", "Carpet")} is the soft living-room look still used in bedrooms and on stairs, with pad and transitions planned where it meets a hard floor.</p>
-<p>{L("/flooring/stair-flooring-installation-portland.html", "Stair flooring")} is the oak staircase and landing. {L("/flooring/commercial-flooring-installation-portland.html", "Commercial flooring")} is the open office with warm wood underfoot. {L("/flooring/subfloor-prep-floor-leveling-portland.html", "Subfloor prep")} shows herringbone parquet going down over adhesive on a prepared slab, because the floor underneath decides how long the new surface lasts.</p>
+<p>{L("/flooring/stair-flooring-installation-portland.html", "Stair flooring")} is the oak staircase and landing. {L("/flooring/commercial-flooring-installation-portland.html", "Commercial flooring")} is the open office with warm wood underfoot. {L("/flooring/subfloor-prep-floor-leveling-portland.html", "Subfloor prep")} shows herringbone parquet going down over adhesive on a prepared slab, because the floor underneath decides how long the new surface lasts. {L("/flooring/hardwood-floor-refinishing-portland.html", "Hardwood refinishing")} is the close-up of freshly finished satin planks in window light.</p>
 <p>When a style is close, check material ranges in the {L("/flooring-prices.html", "Price Guide")} and what else goes into a quote in the {L("/flooring-installation-cost-portland.html", "installation cost guide")}. We install these floors in Portland and the nearby cities on this site: Gresham, Happy Valley, Clackamas, Oregon City, Beaverton, Tigard, Lake Oswego and Vancouver, WA.</p></section>
 <section><div class="eyebrow">Explore</div><h2>Learn about each floor</h2>{c["service_links"]()}</section>
 {c["cta_box"]()}'''
     out.append(page(url, "Flooring Style Gallery | Banana Floors",
-                    "Photographs of hardwood, LVP, laminate, tile, carpet, engineered wood, stairs and commercial floors. Not job photos.",
+                    "Photographs of hardwood, LVP, laminate, tile, carpet, engineered wood, stairs, commercial floors and refinishing. Not job photos.",
                     body, [gallery_ld, bld(trail)], current="/gallery.html"))
 
     # ---------------------------------------------------------- thank-you (form _next target)
