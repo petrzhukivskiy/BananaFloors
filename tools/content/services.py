@@ -18,6 +18,8 @@ STAIRS = L("/flooring/stair-flooring-installation-portland.html", "stair floorin
 TRIM = L("/flooring/baseboard-trim-installation-portland.html", "baseboards and transitions")
 WATERPROOF = L("/flooring/waterproof-flooring-portland.html", "waterproof flooring")
 REFINISH = L("/flooring/hardwood-floor-refinishing-portland.html", "hardwood floor refinishing")
+PERMIT_BASEMENT = '<a href="https://yourpermitguide.com/permits/portland-or/basement-conversion/" target="_blank" rel="noopener">Portland basement conversion permits</a>'
+PERMIT_GUIDE = '<a href="https://yourpermitguide.com/" target="_blank" rel="noopener">Your Permit Guide</a>'
 
 SERVICES = [
 # ------------------------------------------------------------------ LVP
@@ -33,6 +35,7 @@ dict(slug="lvp-flooring-portland", nav="LVP installation", image="lvp", price_ke
  sections=[
   ("Why LVP works well in Portland homes", P(
     "Portland gets most of its rain between fall and spring, and that moisture comes into the house on shoes, dogs and umbrellas. Rigid-core LVP is built around a vinyl or stone-polymer core that does not swell when it gets wet the way wood-based products can, which is why many homeowners choose it for entries, kitchens, laundry rooms and finished basements.",
+    "If you are finishing a basement and putting in a new floor, replacing the LVP on its own usually does not need a permit in Portland. Turning a basement into finished living space, with framing, egress, electrical or plumbing, does. See the free guide to " + PERMIT_BASEMENT + " on " + PERMIT_GUIDE + ".",
     "It also suits remodels where budget matters. LVP gives a wood or stone look at a lower material cost than most hardwood, it is quieter underfoot than tile, and worn planks can often be replaced individually. The trade-off is that LVP cannot be sanded and refinished like real wood: when the wear layer is used up, the floor is replaced.")),
   ("What to compare before you buy LVP", H3("Wear layer") + P(
     "The clear top layer protects the printed design. Residential products commonly range from about 8 to 20 mil. Thicker wear layers generally hold up better to pets, rolling chairs and heavy traffic; a 20 mil product is a sensible target for kitchens, hallways and rentals.") +
