@@ -1,5 +1,5 @@
 """Supporting service pages (all confirmed offered by Banana Floors, Oct 2026)."""
-from .services import P, UL, H3, L, PRICES, COST, SUBFLOOR, REMOVAL, STAIRS, TRIM, WATERPROOF
+from .services import P, UL, H3, L, PRICES, COST, SUBFLOOR, REMOVAL, STAIRS, TRIM, WATERPROOF, PERMIT_BASEMENT, PERMIT_GUIDE
 
 LVP = L("/flooring/lvp-flooring-portland.html", "LVP")
 HARDWOOD = L("/flooring/hardwood-flooring-portland.html", "hardwood")
@@ -210,7 +210,9 @@ dict(slug="waterproof-flooring-portland", nav="Waterproof flooring", image="tile
     "Read the manufacturer's warranty for what is covered (topical spills, standing water for a certain number of hours, or neither) and how the product must be installed to keep that coverage. Coverage varies by product.")),
   ("Best choices by room", H3("Kitchens") + P(LVP + " is popular because it is waterproof, comfortable and affordable; " + TILE + " is the most durable option. Plan the floor with cabinets and dishwasher heights in mind.") +
     H3("Bathrooms") + P("Porcelain or ceramic tile with the right underlayment is the standard. LVP is common in powder rooms and some full baths; avoid exposed seams where water pools.") +
-    H3("Basements") + P("Rigid-core LVP and tile handle concrete well. Concrete moisture should be checked and the manufacturer's vapor-barrier requirements followed.") +
+    H3("Basements") + P(
+      "Rigid-core LVP and tile handle concrete well. Concrete moisture should be checked and the manufacturer's vapor-barrier requirements followed.",
+      "If you are finishing the basement as well as replacing the floor, swapping the flooring on its own usually does not need a permit in Portland. Turning a basement into finished living space, with framing, egress, electrical or plumbing, does. See the free guide to " + PERMIT_BASEMENT + " on " + PERMIT_GUIDE + ".") +
     H3("Entries, mudrooms and laundry") + P("Tile and LVP handle wet shoes and pets. Pair the floor with a good mat at exterior doors.")),
   ("The installation details that keep water out", UL(
     "A flat, dry, sound subfloor, with damaged areas replaced (" + SUBFLOOR + ")",
